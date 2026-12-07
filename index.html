@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!--Tailwind CSS & Flowbite-->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="stylesheet" href="https://Flowbite.com/docs/main.css?v=4.0.1" id="theme">
+    <link rel="stylesheet" href="style.css">
+
+    <!--Google Font-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&display=swap" rel="stylesheet">
+
+    <title>22880095 Web1 Project Homepage </title>
+
+        <style type="text/tailwindcss">
+            
+            @layer base {
+                body { font-family: var(--font-body); }
+                h1, h2, h3, h4, h5, nav a { font-family: var(--font-heading); }
+            }
+        </style>
+        
+    </head>
+    
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo"><img src="image/logo.png" alt="Logo Web1"> WEB 1</a>
+        
+            <nav>
+                <ul class="menu">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="blogs.html">Blogs</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        
+            <div class="search-box">
+                <input type="text" class="search" placeholder="Search">
+                <!-- icon kính lúp màu xanh lá -->
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5">
+                    <circle cx="11" cy="11" r="7"/>
+                    <line x1="16.5" y1="16.5" x2="21" y2="21"/>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero pattern">
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <div class="arrow left" onclick="changeSlide(-1)">❮</div>
+        <div class="arrow right" onclick="changeSlide(1)">❯</div>
+
+        <!-- 3 slide, mỗi lần chỉ hiện 1 -->
+        <div class="slide active">
+            <h1>Web Development<br>for everyone</h1>
+        </div>
+        <div class="slide">
+            <h1>22880095<br>Phan Xuân Mai</h1>
+        </div>
+        <div class="slide">
+            <h1>DTTX - Học kỳ I - 2026</h1>
+        </div>
+
+        <a href="#" class="btn-pink">See more</a>
+        <div class="dots"><span class="active"></span><span></span><span></span></div>
+    </section>
+
+    <!-- ===== 4 SẢN PHẨM ===== -->
+    <section class="features">
+        <div class="container">
+            <div class="feature">
+                <a href="coffee.html" class="icon">☕</a>
+                <h3>Coffee</h3>
+                <p>Coffee energizes the mind, warms the soul, and fuels creativity daily.</p>
+                <a href="coffee.html">Read more</a>
+            </div>
+            <div class="feature">
+                <a href="drink.html" class="icon">🍸</a>
+                <h3>Drinks</h3>
+                <p>Drinks refresh, rejuvenate, and bring people together in joyful moments.</p>
+                <a href="drink.html">Read more</a>
+            </div>
+            <div class="feature">
+                <a href="cake.html" class="icon">🧁</a>
+                <h3>Cakes</h3>
+                <p>Cakes sweeten celebrations, delighting taste buds with layers of joy.</p>
+                <a href="cake.html">Read more</a>
+            </div>
+            <div class="feature">
+                <a href="icecream.html" class="icon">🍦</a>
+                <h3>Ice-creams</h3>
+                <p>Ice creams cool, delight, and bring sweet joy to everyone.</p>
+                <a href="icecream.html">Read more</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT US ===== -->
+    <section class="about">
+        <div class="container">
+            <div class="about-left">
+                <h2>About us</h2>
+                <div class="about-body">
+                    <div class="icon">🍽️</div>
+                    <div>
+                        <p class="sub">Exploring the Web1 Project: A Student's Journey in Modern Web Development</p>
+                        <p>Welcome to the Web1 project, a student's exploration into the world of web development.
+                           This website serves as a hands-on practice platform, showcasing skills in HTML5, CSS3,
+                           JavaScript, TailwindCSS, HandlebarJS, and Web API integration.
+                           <a href="#" class="read-more">Read more...</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form đăng ký nhận tin -->
+            <form class="newsletter">
+                <h3>Newsletter<br>Sign Up</h3>
+                <label for="nl-email">Please, write an e-mail:</label>
+                <input type="email" id="nl-email" name="email" placeholder="john.doe@company.com" required>
+                <button type="submit">SUBSCRIBE</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== NEWS ===== -->
+    <section class="news">
+        <div class="container">
+            <h2>News</h2>
+            <div class="news-list">
+                <div class="news-item">
+                    <div class="date">Tháng<br>2<br>23.</div>
+                    <div>
+                        <h3>Coffee Enthusiasts Rejoice</h3>
+                        <p>New Study Reveals Coffee's Surprising Benefits for Mental Health</p>
+                        <a href="#" class="read-more">Read more</a>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <div class="date">Tháng<br>2<br>24.</div>
+                    <div>
+                        <h3>Culinary Revolution</h3>
+                        <p>AI Chefs Redefine Gourmet Dining with Innovative Dishes</p>
+                        <a href="#" class="read-more">Read more</a>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <div class="date">Tháng<br>2<br>25.</div>
+                    <div>
+                        <h3>Our Cakes</h3>
+                        <p>Cake Artistry Reaches New Heights with 3D-Printed Edible Masterpieces</p>
+                        <a href="#" class="read-more">Read more</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="pattern">
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="blogs.html">Blogs</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+        <p>Copyright &copy; 2026 by 22880095 - Phan Xuân Mai</p>
+    </footer>
+
+    <!-- ===== SCRIPT SLIDER ===== -->
+    <script>
+        const slides = document.querySelectorAll('.slide');      // lấy tất cả slide
+        const dots   = document.querySelectorAll('.dots span');  // lấy tất cả dấu chấm
+        let current  = 0;                                        // slide đang hiện (bắt đầu từ 0)
+
+        // Hiện slide thứ n, ẩn các slide còn lại
+        function showSlide(n) {
+            slides[current].classList.remove('active');          // ẩn slide cũ
+            dots[current].classList.remove('active');
+            current = (n + slides.length) % slides.length;       // quay vòng: sau slide 3 là slide 1
+            slides[current].classList.add('active');             // hiện slide mới
+            dots[current].classList.add('active');
+        }
+
+        // Bấm mũi tên: step = -1 (lùi) hoặc 1 (tới)
+        function changeSlide(step) {
+            showSlide(current + step);
+            resetAuto();
+        }
+
+        // Bấm dấu chấm thì nhảy tới slide tương ứng
+        dots.forEach((dot, i) => dot.addEventListener('click', () => {
+            showSlide(i);
+            resetAuto();
+        }));
+
+        // Tự chuyển slide mỗi 4 giây
+        let timer = setInterval(() => showSlide(current + 1), 4000);
+        function resetAuto() {                                   // bấm tay thì đếm lại từ đầu
+            clearInterval(timer);
+            timer = setInterval(() => showSlide(current + 1), 4000);
+        }
+
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/22880095.js"></script>
+    <script src="js/api/database.js"></script>
+</body>
+</html>

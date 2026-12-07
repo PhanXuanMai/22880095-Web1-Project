@@ -1,0 +1,5 @@
+NEXT_PUBLIC_SUPABASE_ULR="https://vztcubrvmkgkhytbsfen.supabase.co";
+NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ6dGN1YnJ2bWtna2h5dGJzZmVuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0MzcyMjEsImV4cCI6MjExMjAxMzIyMX0.tXtu2oWNRx5BSS8PJCkfz3VYCmGdgm5lVGZQS3OqZ3c;
+
+const { createClient } = supabase;
+const client = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);

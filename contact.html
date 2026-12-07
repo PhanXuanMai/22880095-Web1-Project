@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!--Tailwind CSS & Flowbite-->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="stylesheet" href="https://Flowbite.com/docs/main.css?v=4.0.1" id="theme">
+    <link rel="stylesheet" href="style.css">
+
+    <!--Google Font-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&display=swap" rel="stylesheet">
+
+    <title>22880095 Web1 Project Homepage </title>
+
+        <style type="text/tailwindcss">
+            
+            @layer base {
+                body { font-family: var(--font-body); }
+                h1, h2, h3, h4, h5, nav a { font-family: var(--font-heading); }
+            }
+        </style>
+        
+    </head>
+    
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo"><img src="image/logo.png" alt="Logo Web1"> WEB 1</a>
+        
+            <nav>
+                <ul class="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="blogs.html">Blogs</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        
+            <div class="search-box">
+                <input type="text" class="search" placeholder="Search">
+                <!-- icon kính lúp màu xanh lá -->
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5">
+                    <circle cx="11" cy="11" r="7"/>
+                    <line x1="16.5" y1="16.5" x2="21" y2="21"/>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- ===== NỘI DUNG CONTACT ===== -->
+    <main class="contact-page">
+        <div class="container">
+            <h1>Contact Us</h1>
+
+            <!-- Bản đồ Google Maps nhúng bằng iframe -->
+            <iframe class="map"
+                src="https://maps.google.com/maps?q=227%20Nguyen%20Van%20Cu,%20District%205,%20Ho%20Chi%20Minh&z=14&output=embed"
+                loading="lazy" title="Trường mầm non Bảo Bình"></iframe>
+
+            <!-- 3 cột thông tin liên hệ -->
+            <div class="contact-info">
+                <div>
+                    <h2>Address:</h2>
+                    <p>227 Nguyen Van Cu Street<br>District 5<br>Hochiminh City, Vietnam</p>
+                </div>
+                <div>
+                    <h2>Phone:</h2>
+                    <p><a href="tel:02862884499">(028) 62884499</a><br>
+                       <a href="tel:02873089899">(028) 73089899</a></p>
+                </div>
+                <div>
+                    <h2>Email:</h2>
+                    <p><a href="mailto:info@mail.com">info@mail.com</a></p>
+                </div>
+            </div>
+
+            <h2 class="misc-title">Miscellaneous information:</h2>
+            <p>For any comments, suggestions, or questions, please use our Contact Us form to get in touch.
+               We value your input and are here to help with any concerns you may have.</p>
+            <p class="note">All fields with an * are required.</p>
+
+            <!-- Form liên hệ -->
+            <form class="contact-form" action="#" method="post">
+                <div class="form-row">
+                    <div class="field">
+                        <label for="c-name">* Your name</label>
+                        <input type="text" id="c-name" name="name" placeholder="John" required>
+                    </div>
+                    <div class="field">
+                        <label for="c-email">* Your Email</label>
+                        <input type="email" id="c-email" name="email" placeholder="joe@mail.com" required>
+                    </div>
+                    <div class="field">
+                        <label for="c-subject">* Your Subject</label>
+                        <input type="text" id="c-subject" name="subject" placeholder="Flowbite" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="c-message">* Your message</label>
+                    <textarea id="c-message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit">Send message to us</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="pattern">
+        <nav>
+            <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="blogs.html">Blogs</a>
+                <a href="contact.html" class="active">Contact</a>
+                <a href="register.html">Register</a>
+                <a href="login.html">Login</a>
+        </nav>
+        <p>Copyright &copy; 2026 by 22880095 - Phan Xuân Mai</p>
+    </footer>
+
+    <!-- ===== SCRIPT SLIDER ===== -->
+    <script>
+        const slides = document.querySelectorAll('.slide');      // lấy tất cả slide
+        const dots   = document.querySelectorAll('.dots span');  // lấy tất cả dấu chấm
+        let current  = 0;                                        // slide đang hiện (bắt đầu từ 0)
+
+        // Hiện slide thứ n, ẩn các slide còn lại
+        function showSlide(n) {
+            slides[current].classList.remove('active');          // ẩn slide cũ
+            dots[current].classList.remove('active');
+            current = (n + slides.length) % slides.length;       // quay vòng: sau slide 3 là slide 1
+            slides[current].classList.add('active');             // hiện slide mới
+            dots[current].classList.add('active');
+        }
+
+        // Bấm mũi tên: step = -1 (lùi) hoặc 1 (tới)
+        function changeSlide(step) {
+            showSlide(current + step);
+            resetAuto();
+        }
+
+        // Bấm dấu chấm thì nhảy tới slide tương ứng
+        dots.forEach((dot, i) => dot.addEventListener('click', () => {
+            showSlide(i);
+            resetAuto();
+        }));
+
+        // Tự chuyển slide mỗi 4 giây
+        let timer = setInterval(() => showSlide(current + 1), 4000);
+        function resetAuto() {                                   // bấm tay thì đếm lại từ đầu
+            clearInterval(timer);
+            timer = setInterval(() => showSlide(current + 1), 4000);
+        }
+    </script>
+</body>
+</html>

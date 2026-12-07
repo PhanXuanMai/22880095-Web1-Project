@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!--Tailwind CSS & Flowbite-->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="stylesheet" href="https://Flowbite.com/docs/main.css?v=4.0.1" id="theme">
+    <link rel="stylesheet" href="style.css">
+
+    <!--Google Font-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&display=swap" rel="stylesheet">
+
+    <title>22880095 Web1 Project Homepage </title>
+
+        <style type="text/tailwindcss">
+            
+            @layer base {
+                body { font-family: var(--font-body); }
+                h1, h2, h3, h4, h5, nav a { font-family: var(--font-heading); }
+            }
+        </style>
+        
+    </head>
+    
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo"><img src="image/logo.png" alt="Logo Web1"> WEB 1</a>
+        
+            <nav>
+                <ul class="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="blogs.html">Blogs</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        
+            <div class="search-box">
+                <input type="text" class="search" placeholder="Search">
+                <!-- icon kính lúp màu xanh lá -->
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5">
+                    <circle cx="11" cy="11" r="7"/>
+                    <line x1="16.5" y1="16.5" x2="21" y2="21"/>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== ABOUT US + OUR VISION ===== -->
+    <section class="about-page">
+        <div class="container about-grid">
+
+            <!-- Cột trái: About Us -->
+            <div>
+                <h1>About Us</h1>
+                <div class="about-intro">
+                    <img src="image/about_1.jpg" alt="Bàn tiệc">
+                    <div>
+                        <h2>Exploring the Web1 Project: A Student's Journey in Modern Web Development</h2>
+                        <p>Welcome to the Web1 project, a student's exploration into the world of web development.
+                           This website serves as a hands-on practice platform, showcasing skills in HTML5, CSS3,
+                           JavaScript, TailwindCSS, HandlebarJS, and Web API integration. Designed to demonstrate the
+                           practical application of these technologies, the project offers a glimpse into modern web
+                           development techniques and the process of creating dynamic, responsive websites. Whether
+                           you're interested in learning more about web development or simply exploring a student's
+                           work, this project highlights the fundamental tools and methodologies used in crafting
+                           contemporary web experiences.</p>
+                        <a href="about-us.html" class="read-more">Read more</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cột phải: Our Vision -->
+            <div>
+                <h1>Our Vision</h1>
+                <div class="vision-item">
+                    <img src="image/vision-1.jpg" alt="Orange">
+                    <div>
+                        <h3>Global Flavor Innovation</h3>
+                        <p>Innovate with global flavors to create unique, exciting culinary experiences</p>
+                    </div>
+                </div>
+                <div class="vision-item">
+                    <img src="image/vision-2.jpg" alt="Cocktail">
+                    <div>
+                        <h3>Crafting Elevated Beverages</h3>
+                        <p>Craft artisanal beverages with high-quality ingredients for a refined experience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>Testimonials</h2>
+            <div class="testimonial-list">
+                <div class="testimonial">
+                    <span class="quote">&ldquo;</span>          <!-- dấu ngoặc kép lớn -->
+                    <div>
+                        <p>I've never experienced anything like the dishes from this new culinary trend. The fusion of global flavors creates a symphony of tastes that are both surprising and delightful. Each bite tells a story of cultural exploration and creativity, making every meal an unforgettable adventure. This innovative approach to cooking has truly broadened my culinary horizons.</p>
+                        <p class="author">Patrick Pool</p>
+                        <a href="mailto:patrick@demolink.org">patrick@demolink.org</a>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <span class="quote">&ldquo;</span>          <!-- dấu ngoặc kép lớn -->
+                    <div>
+                        <p>The artisanal beverages I've tried recently have completely transformed my drinking experience. The attention to detail and quality of ingredients is evident in every sip. From the rich complexity of a handcrafted cocktail to the subtle nuances of a premium coffee, these drinks are a testament to the art of beverage crafting. It's clear that each drink is made with passion and expertise.</p>
+                        <p class="author">Sam Kromstain</p>
+                        <a href="mailto:sam@demolink.org">sam@demolink.org</a>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <span class="quote">&ldquo;</span>          <!-- dấu ngoặc kép lớn -->
+                    <div>
+                        <p>The combination of global flavors and elevated beverages has made dining out an exciting journey. The innovative dishes bring together diverse culinary traditions in a way that feels both adventurous and accessible. Meanwhile, the expertly crafted drinks perfectly complement these meals, adding an extra layer of sophistication and enjoyment. This approach to food and drink has truly elevated my dining experiences.</p>
+                        <p class="author">Alan Smith</p>
+                        <a href="mailto:alan@demolink.org">alan@demolink.org</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- ===== OUR TEAM ===== -->
+     <section class="team">
+        <div class="container">
+            <h2>Our Team</h2>
+            <div class="team-grid">
+                <div class="member">
+                    <img src="image/team-1.jpg" alt="Emily Cramer">
+                    <h3>Emily Cramer</h3>
+                    <p>Elevating Tradition with Modern Elegance.</p>
+                </div>
+                <div class="member">
+                    <img src="image/team-2.jpg" alt="Michael Dutton">
+                    <h3>Michael Dutton</h3>
+                    <p>Bold Flavors, Innovative Creations.</p>
+                </div>
+                <div class="member">
+                    <img src="image/team-3.jpg" alt="Cristal Adams">
+                    <h3>Cristal Adams</h3>
+                    <p>Refined Dishes, Artfully Crafted.</p>
+                </div>
+                <div class="member">
+                    <img src="image/team-4.jpg" alt="David Farmer">
+                    <h3>David Farmer</h3>
+                    <p>Fresh Flavors, Farm-to-Table Excellence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="pattern">
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html"class="active">About</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="blogs.html">Blogs</a>
+            <a href="contact.html">Contact</a>
+            <a href="register.html">Register</a>
+            <a href="login.html">Login</a>
+        </nav>
+        <p>Copyright &copy; 2026 by 22880095 - Phan Xuân Mai</p>
+    </footer>
+
+    <!-- ===== SCRIPT SLIDER ===== -->
+    <script>
+        const slides = document.querySelectorAll('.slide');      // lấy tất cả slide
+        const dots   = document.querySelectorAll('.dots span');  // lấy tất cả dấu chấm
+        let current  = 0;                                        // slide đang hiện (bắt đầu từ 0)
+
+        // Hiện slide thứ n, ẩn các slide còn lại
+        function showSlide(n) {
+            slides[current].classList.remove('active');          // ẩn slide cũ
+            dots[current].classList.remove('active');
+            current = (n + slides.length) % slides.length;       // quay vòng: sau slide 3 là slide 1
+            slides[current].classList.add('active');             // hiện slide mới
+            dots[current].classList.add('active');
+        }
+
+        // Bấm mũi tên: step = -1 (lùi) hoặc 1 (tới)
+        function changeSlide(step) {
+            showSlide(current + step);
+            resetAuto();
+        }
+
+        // Bấm dấu chấm thì nhảy tới slide tương ứng
+        dots.forEach((dot, i) => dot.addEventListener('click', () => {
+            showSlide(i);
+            resetAuto();
+        }));
+
+        // Tự chuyển slide mỗi 4 giây
+        let timer = setInterval(() => showSlide(current + 1), 4000);
+        function resetAuto() {                                   // bấm tay thì đếm lại từ đầu
+            clearInterval(timer);
+            timer = setInterval(() => showSlide(current + 1), 4000);
+        }
+    </script>
+</body>
+</html>

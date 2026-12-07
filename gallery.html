@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!--Tailwind CSS & Flowbite-->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="stylesheet" href="https://Flowbite.com/docs/main.css?v=4.0.1" id="theme">
+    <link rel="stylesheet" href="style.css">
+
+    <!--Google Font-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&display=swap" rel="stylesheet">
+
+    <title>22880095 Web1 Project Homepage </title>
+
+        <style type="text/tailwindcss">
+            
+            @layer base {
+                body { font-family: var(--font-body); }
+                h1, h2, h3, h4, h5, nav a { font-family: var(--font-heading); }
+            }
+        </style>
+        
+    </head>
+    
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo"><img src="image/logo.png" alt="Logo Web1"> WEB 1</a>
+        
+            <nav>
+                <ul class="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="gallery.html" class="active">Gallery</a></li>
+                    <li><a href="blogs.html">Blogs</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        
+            <div class="search-box">
+                <input type="text" class="search" placeholder="Search">
+                <!-- icon kính lúp màu xanh lá -->
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5">
+                    <circle cx="11" cy="11" r="7"/>
+                    <line x1="16.5" y1="16.5" x2="21" y2="21"/>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== GALLERY ===== -->
+    <main class="gallery-page">
+        <div class="container">
+            <h1>Gallery</h1>
+
+            <!-- Mỗi filter là một link riêng: ?cat=... trùng với data-category của ảnh -->
+            <p class="filter-label">Filter by category:</p>
+            <div class="filters">
+                <a href="gallery.html" data-filter="all">Show All</a>
+                <a href="gallery.html?cat=drinks" data-filter="drinks">Healthy Drinks</a>
+                <a href="gallery.html?cat=dessert" data-filter="dessert">Dessert Flavors</a>
+                <a href="gallery.html?cat=cupcake" data-filter="cupcake">CupCake Creations</a>
+            </div>
+
+            <!-- Lưới ảnh: mỗi ảnh có data-category để lọc -->
+            <div class="gallery-grid">
+                <img src="image/gallery-thumb1.jpg"  alt="Cupcakes"         data-category="cupcake">
+                <img src="image/gallery-thumb2.jpg"  alt="Lemon juice"      data-category="drinks">
+                <img src="image/gallery-thumb3.jpg"  alt="Cheesecake"       data-category="dessert">
+                <img src="image/gallery-thumb4.jpg"  alt="Chocolate cupcakes" data-category="cupcake">
+                <img src="image/gallery-thumb5.jpg"  alt="Sprinkle cupcakes" data-category="cupcake">
+                <img src="image/gallery-thumb6.jpg"  alt="Pear souffle"     data-category="dessert">
+                <img src="image/gallery-thumb7.jpg"  alt="Sugar donut"      data-category="dessert">
+                <img src="image/gallery-thumb8.jpg"  alt="Pink cupcake"     data-category="cupcake">
+                <img src="image/gallery-thumb9.jpg"  alt="Raspberry tea"    data-category="drinks">
+                <img src="image/gallery-thumb10.jpg" alt="Rosehip tea"      data-category="drinks">
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="pattern">
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="gallery.html" class="active">Gallery</a>
+            <a href="blogs.html">Blogs</a>
+            <a href="contact.html">Contact</a>
+            <a href="register.html">Register</a>
+            <a href="login.html">Login</a>
+        </nav>
+        <p>Copyright &copy; 2026 by 22880095 - Phan Xuân Mai</p>
+    </footer>
+
+   <!-- ===== SCRIPT DÙNG CHUNG ===== -->
+<script>
+    /* ---------- SLIDER: chỉ chạy khi trang có slide ---------- */
+    const slides = document.querySelectorAll('.slide');      // lấy tất cả slide
+    const dots   = document.querySelectorAll('.dots span');  // lấy tất cả dấu chấm
+    let current  = 0;                                        // slide đang hiện
+    let timer;                                               // biến hẹn giờ tự chuyển
+
+    function showSlide(n) {
+        if (slides.length === 0) return;                     // trang không có slide thì bỏ qua
+        slides[current].classList.remove('active');
+        dots[current].classList.remove('active');
+        current = (n + slides.length) % slides.length;       // quay vòng
+        slides[current].classList.add('active');
+        dots[current].classList.add('active');
+    }
+
+    function changeSlide(step) {                             // bấm mũi tên
+        showSlide(current + step);
+        resetAuto();
+    }
+
+    function resetAuto() {                                   // đếm lại 4 giây
+        clearInterval(timer);
+        timer = setInterval(() => showSlide(current + 1), 4000);
+    }
+
+    if (slides.length > 0) {                                 // CHỈ bật slider khi có slide
+        dots.forEach((dot, i) => dot.addEventListener('click', () => {
+            showSlide(i);
+            resetAuto();
+        }));
+        resetAuto();                                         // bắt đầu tự chuyển
+    }
+
+    /* ---------- FILTER GALLERY: chỉ chạy khi trang có lưới ảnh ---------- */
+    const images = document.querySelectorAll('.gallery-grid img');
+    if (images.length > 0) {
+        const params = new URLSearchParams(window.location.search);
+        const filter = params.get('cat') || 'all';          // không có ?cat thì hiện tất cả
+
+        document.querySelectorAll('.filters a').forEach(link => {
+            if (link.dataset.filter === filter) link.classList.add('active');  // tô xanh filter đang chọn
+        });
+
+        images.forEach(img => {
+            const show = filter === 'all' || img.dataset.category === filter;
+            img.style.display = show ? 'block' : 'none';    // ẩn ảnh khác nhóm
+        });
+    }
+</script>
+</body>
+</html>

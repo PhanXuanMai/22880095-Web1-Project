@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!--Tailwind CSS & Flowbite-->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="stylesheet" href="https://Flowbite.com/docs/main.css?v=4.0.1" id="theme">
+    <link rel="stylesheet" href="style.css">
+
+    <!--Google Font-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&display=swap" rel="stylesheet">
+
+    <title>22880095 Web1 Project Homepage </title>
+
+        <style type="text/tailwindcss">
+            
+            @layer base {
+                body { font-family: var(--font-body); }
+                h1, h2, h3, h4, h5, nav a { font-family: var(--font-heading); }
+            }
+        </style>
+        
+    </head>
+    
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo"><img src="image/logo.png" alt="Logo Web1"> WEB 1</a>
+        
+            <nav>
+                <ul class="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="blogs.html"class="active">Blogs</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        
+            <div class="search-box">
+                <input type="text" class="search" placeholder="Search">
+                <!-- icon kính lúp màu xanh lá -->
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5">
+                    <circle cx="11" cy="11" r="7"/>
+                    <line x1="16.5" y1="16.5" x2="21" y2="21"/>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== BLOGS ===== -->
+    <main class="blogs-page">
+        <div class="container blogs-grid">
+
+            <!-- Cột trái: danh sách bài viết -->
+            <section>
+                <h1>Blogs</h1>
+
+                <!-- Danh sách bài viết: JavaScript sẽ đổ bài vào đây -->
+                <div id="post-list"></div>
+
+                <!-- Phân trang: JavaScript tạo các số trang -->
+                <nav class="pagination" id="pagination"></nav>
+            </section>
+
+            <!-- Cột phải: danh mục -->
+            <aside>
+                <h1>Categories</h1>
+                <ul class="categories">
+                    <li><a href="blogs.html" data-cat="all">Show All</a></li>
+                    <li><a href="blogs.html?cat=coffee" data-cat="coffee">Specialty Coffee Blends</a></li>
+                    <li><a href="blogs.html?cat=drinks" data-cat="drinks">Healthy Drinks</a></li>
+                    <li><a href="blogs.html?cat=cupcake" data-cat="cupcake">Gourmet CupCake Creations</a></li>
+                    <li><a href="blogs.html?cat=dessert" data-cat="dessert">Classic Dessert Flavors</a></li>
+                </ul>
+            </aside>
+        </div>
+    </main>
+
+
+    <!-- ===== SCRIPT BLOGS: DỮ LIỆU + PHÂN TRANG + LỌC ===== -->
+    <script>
+        /* 1. DỮ LIỆU: mỗi bài viết là 1 object. Thêm bài mới chỉ cần thêm 1 object */
+        const posts = [
+            { title: "Celebrating with Style: The Ultimate Guide to Party Cakes",
+              cat: "dessert", date: "Wed, Feb 25, 2026", comments: 2, img: "image/blog-1.jpg",
+              text: "A party cake is more than just a dessert; it’s the centerpiece of celebration, bringing a touch of joy and festivity to any occasion. Whether you’re hosting a birthday bash, an anniversary party, or a special gathering, the perfect party cake can make your event truly memorable. In this blog, we’ll explore how to create an impressive party cake from scratch, including tips for choosing the right flavors, decorating with flair, and making sure your cake stands out as the star of the party." },
+            { title: "Almond Dessert Delights: Indulge in Nutty Sweetness",
+              cat: "dessert", date: "Sun, Feb 22, 2026", comments: 4, img: "image/blog-2.jpg",
+              text: "Almond desserts are a delightful treat that combines the rich, nutty flavor of almonds with the sweetness of various confections. Whether you’re a fan of classic almond cakes, elegant pastries, or refreshing almond-based puddings, there’s an almond dessert to suit every palate. In this blog, we’ll explore the world of almond desserts, offering recipes and tips to help you create indulgent treats that highlight the versatile almond." },
+            { title: "The Delightful Allure of Strawberry Cake: A Sweet Treat for Every Occasion",
+              cat: "dessert", date: "Fri, Feb 20, 2026", comments: 7, img: "image/blog-3.jpg",
+              text: "Strawberry cake is a quintessential dessert that combines the vibrant flavor of fresh strawberries with the soft, tender crumb of a perfectly baked cake. Its fruity sweetness and beautiful pink hue make it a standout choice for any celebration or simply as a delightful treat to enjoy on a sunny afternoon. In this blog, we’ll explore how to create a delicious strawberry cake from scratch, offer tips for achieving the perfect texture, and provide ideas for decorating this charming dessert." },
+            { title: "Decadent Delight: The Ultimate Guide to Chocolate Cupcakes",
+              cat: "cupcake", date: "Sun, Feb 15, 2026", comments: 4, img: "image/blog-4.jpg",
+              text: "Chocolate cupcakes are a beloved treat that combines the rich, indulgent flavor of chocolate with the convenience and charm of a perfectly portioned dessert. Whether you're baking for a special occasion or simply craving a sweet escape, chocolate cupcakes offer a delightful way to satisfy your sweet tooth. In this blog, we'll explore the art of crafting the perfect chocolate cupcake, from choosing the right ingredients to decorating with flair." },
+            { title: "The Delightful Allure of Strawberry Drinks: Refreshment with a Touch of Sweetness",
+              cat: "drinks", date: "Tue, Feb 10, 2026", comments: 2, img: "image/blog-5.jpg",
+              text: "Strawberries, with their vibrant color and naturally sweet flavor, are a perfect ingredient for crafting refreshing drinks. Whether you’re looking to enjoy a classic strawberry lemonade, a smoothie, or a sparkling mocktail, strawberries offer a burst of flavor and a touch of elegance to any beverage. In this blog, we’ll explore a variety of strawberry-based drinks, highlighting their versatility and providing you with inspiration to make your next drink a delightful experience." },
+            { title: "Discover the Magic of Hibiscus Tea: A Special Blend of Flavor and Health",
+              cat: "drinks", date: "Thu, Feb 5, 2026", comments: 2, img: "image/blog-6.jpg",
+              text: "Hibiscus tea is not just any ordinary tea—it’s a vibrant, tangy, and refreshing beverage that boasts a unique flavor profile and a range of health benefits. Made from the dried petals of the hibiscus flower, this ruby-red tea has been enjoyed for centuries in cultures around the world. Known for its tart flavor, similar to cranberries, and stunning deep red color, hibiscus tea is perfect whether served hot or cold. In this blog, we’ll explore what makes hibiscus tea so special, from its distinct taste to its many health perks." },
+            { title: "The Perfect Pairing: Coffee and Cheesecake",
+              cat: "dessert", date: "Tue, Feb 3, 2026", comments: 2, img: "image/blog-7.jpg",
+              text: "When it comes to indulgent treats, few combinations can rival the harmony of coffee and cheesecake. This dynamic duo brings together two beloved flavors, each enhancing the other in a delightful symphony of taste and texture. In this blog, we explore the art of pairing coffee with cheesecake, offering tips on how to elevate your dessert experience to new heights." },
+            { title: "The Magic of Coffee: A Journey Through Aroma and Flavor",
+              cat: "coffee", date: "Mon, Feb 2, 2026", comments: 4, img: "image/blog-8.jpg",
+              text: "Coffee, the beloved brew that kick-starts countless mornings and fuels productive afternoons, is much more than just a morning ritual. It's a rich tapestry of history, culture, and craftsmanship, offering a sensory experience that delights millions around the globe. In this blog, we delve into the fascinating world of coffee, exploring its origins, the artistry behind brewing, and the science of its invigorating effects." },
+            { title: "The Ultimate Chocolate Cupcake with Cream: A Decadent Delight",
+              cat: "cupcake", date: "Mon, Feb 2, 2026", comments: 0, img: "image/blog-9.jpg",
+              text: "Chocolate cupcakes with cream are a timeless treat that combines the rich, indulgent flavor of chocolate with the light, fluffy texture of whipped cream. Whether you’re preparing for a special occasion or just looking to satisfy a sweet tooth, these cupcakes offer the perfect blend of chocolatey goodness and creamy sweetness. In this blog, we’ll dive into the art of making the ultimate chocolate cupcake with cream, from baking the perfect cupcake to crafting a luscious cream topping." },
+            { title: "Rainbow Cupcakes: A Colorful Delight for Any Celebration",
+              cat: "cupcake", date: "Sun, Feb 1, 2026", comments: 1, img: "image/blog-10.jpg",
+              text: "Rainbow cupcakes are a vibrant and fun treat that brings a splash of color and joy to any occasion. Perfect for birthdays, baby showers, or simply to brighten up a day, these cupcakes are as delightful to look at as they are to eat. In this blog, we’ll explore how to make rainbow cupcakes from scratch, offer tips for achieving that perfect swirl of colors, and provide ideas for decorating these cheerful confections." }
+        ];
+
+        // Tên hiển thị của từng danh mục
+        const catNames = {
+            coffee:  "Specialty Coffee Blends",
+            drinks:  "Healthy Drinks",
+            cupcake: "Gourmet CupCake Creations",
+            dessert: "Classic Dessert Flavors"
+        };
+
+        const PER_PAGE = 2;                                   // số bài mỗi trang
+
+        /* 2. ĐỌC URL: ?page=3&cat=drinks */
+        const params = new URLSearchParams(window.location.search);
+        const cat    = params.get('cat') || 'all';            // không có cat thì lấy tất cả
+        let   page   = parseInt(params.get('page')) || 1;     // không có page thì là trang 1
+
+        /* 3. LỌC THEO DANH MỤC */
+        const list  = cat === 'all' ? posts : posts.filter(p => p.cat === cat);
+        const total = Math.max(1, Math.ceil(list.length / PER_PAGE));   // tổng số trang
+        page = Math.min(Math.max(page, 1), total);            // giữ page trong khoảng 1..total
+
+        /* 4. LẤY 2 BÀI CỦA TRANG HIỆN TẠI VÀ HIỂN THỊ */
+        const start = (page - 1) * PER_PAGE;                  // trang 1: bài 0-1, trang 2: bài 2-3...
+        const pagePosts = list.slice(start, start + PER_PAGE);
+
+        document.getElementById('post-list').innerHTML = pagePosts.map(p => `
+            <article class="post">
+                <h2><a href="#">${p.title}</a></h2>
+                <p class="meta">by Anonymous in <a href="blogs.html?cat=${p.cat}">${catNames[p.cat]}</a>
+                   on ${p.date}, GMT+7 <a href="#">Comments (${p.comments})</a></p>
+                <div class="post-body">
+                    <img src="${p.img}" alt="${p.title}">
+                    <div>
+                        <p>${p.text}</p>
+                        <a href="#" class="read-more">Read more...</a>
+                    </div>
+                </div>
+            </article>`).join('');
+
+        /* 5. TẠO PHÂN TRANG: hiện tối đa 3 số quanh trang hiện tại */
+        const link = n => 'blogs.html?page=' + n + (cat !== 'all' ? '&cat=' + cat : '');   // giữ nguyên bộ lọc
+        let from = Math.max(1, page - 1);
+        let to   = Math.min(total, from + 2);
+        from     = Math.max(1, to - 2);                       // trang cuối vẫn đủ 3 số
+
+        let html = '';
+        if (from > 1) html += `<a href="${link(page - 1)}">&lsaquo;</a>`;          // nút lùi: chỉ hiện khi còn trang ẩn phía trước
+        for (let i = from; i <= to; i++) {
+            html += `<a href="${link(i)}" class="${i === page ? 'active' : ''}">${i}</a>`;
+        }
+        if (to < total) html += `<a href="${link(page + 1)}">&rsaquo;</a>`;        // nút tới: chỉ hiện khi còn trang ẩn phía sau
+        document.getElementById('pagination').innerHTML = html;
+
+        /* 6. TÔ XANH DANH MỤC ĐANG CHỌN */
+        document.querySelectorAll('.categories a').forEach(a => {
+            if (a.dataset.cat === cat) a.classList.add('active');
+        });
+    </script>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="pattern">
+        <nav>
+            <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="blogs.html"class="active">Blogs</a>
+                <a href="contact.html">Contact</a>
+                <a href="register.html">Register</a>
+                <a href="login.html">Login</a>
+        </nav>
+        <p>Copyright &copy; 2026 by 22880095 - Phan Xuân Mai</p>
+    </footer>
+
+    <!-- ===== SCRIPT SLIDER ===== -->
+    <script>
+        const slides = document.querySelectorAll('.slide');      // lấy tất cả slide
+        const dots   = document.querySelectorAll('.dots span');  // lấy tất cả dấu chấm
+        let current  = 0;                                        // slide đang hiện (bắt đầu từ 0)
+
+        // Hiện slide thứ n, ẩn các slide còn lại
+        function showSlide(n) {
+            slides[current].classList.remove('active');          // ẩn slide cũ
+            dots[current].classList.remove('active');
+            current = (n + slides.length) % slides.length;       // quay vòng: sau slide 3 là slide 1
+            slides[current].classList.add('active');             // hiện slide mới
+            dots[current].classList.add('active');
+        }
+
+        // Bấm mũi tên: step = -1 (lùi) hoặc 1 (tới)
+        function changeSlide(step) {
+            showSlide(current + step);
+            resetAuto();
+        }
+
+        // Bấm dấu chấm thì nhảy tới slide tương ứng
+        dots.forEach((dot, i) => dot.addEventListener('click', () => {
+            showSlide(i);
+            resetAuto();
+        }));
+
+        // Tự chuyển slide mỗi 4 giây
+        let timer = setInterval(() => showSlide(current + 1), 4000);
+        function resetAuto() {                                   // bấm tay thì đếm lại từ đầu
+            clearInterval(timer);
+            timer = setInterval(() => showSlide(current + 1), 4000);
+        }
+    </script>
+</body>
+</html>

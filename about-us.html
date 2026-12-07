@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!--Tailwind CSS & Flowbite-->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="stylesheet" href="https://Flowbite.com/docs/main.css?v=4.0.1" id="theme">
+    <link rel="stylesheet" href="style.css">
+
+    <!--Google Font-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&display=swap" rel="stylesheet">
+
+    <title>22880095 Web1 Project Homepage </title>
+
+        <style type="text/tailwindcss">
+            
+            @layer base {
+                body { font-family: var(--font-body); }
+                h1, h2, h3, h4, h5, nav a { font-family: var(--font-heading); }
+            }
+        </style>
+        
+    </head>
+    
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo"><img src="image/logo.png" alt="Logo Web1"> WEB 1</a>
+        
+            <nav>
+                <ul class="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="blogs.html">Blogs</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        
+            <div class="search-box">
+                <input type="text" class="search" placeholder="Search">
+                <!-- icon kính lúp màu xanh lá -->
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5">
+                    <circle cx="11" cy="11" r="7"/>
+                    <line x1="16.5" y1="16.5" x2="21" y2="21"/>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== NỘI DUNG CHI TIẾT ===== -->
+    <main class="about-more">
+        <div class="container">
+            <h1>About us</h1>
+                <img src="image/about_1.jpg" alt="About us" class="float-img">   <!-- icon bên trái -->
+                <h2>Exploring the Web1 Project: A Student's Journey in Modern Web Development</h2>
+                <p>The Web1 project represents a significant milestone in a student's journey through web development, 
+                        providing a practical platform to apply learned skills. By utilizing key technologies like HTML5, 
+                        CSS3, JavaScript, TailwindCSS, HandlebarJS, and Web API, this project demonstrates a comprehensive 
+                        understanding of the tools and techniques essential for building dynamic websites. The project's 
+                        primary goal is to create a fully functional website that incorporates responsive design and interactive 
+                        elements, reflecting the core principles of modern web development.</p>
+                <p>HTML5 and CSS3 form the backbone of the Web1 project, establishing a strong foundation for the site's 
+                        structure and style. HTML5 allows for semantic, accessible content, while CSS3 enhances the visual 
+                        appeal through advanced styling techniques. Together, these technologies ensure that the website is 
+                        both user-friendly and aesthetically pleasing. The integration of TailwindCSS further refines the design, 
+                        providing a responsive grid system and pre-designed components that streamline the development process and 
+                        ensure a consistent, polished look across various devices.</p>
+                <p>JavaScript plays a crucial role in adding interactivity to the Web1 project. By incorporating JavaScript, 
+                        the site can respond to user actions, handle dynamic content updates, and enhance overall user experience. 
+                        This scripting language allows for the implementation of features like form validation, interactive elements, 
+                        and real-time data manipulation, making the website more engaging and functional.</p>
+                <p>HandlebarJS is employed in the Web1 project to facilitate efficient templating and data rendering. This 
+                        JavaScript library enables the creation of dynamic templates that simplify the management of complex 
+                        data structures and enhance the site's scalability. With HandlebarJS, the project can efficiently render 
+                        and update content, allowing for a more modular and maintainable codebase</p>
+                <p>The integration of Web API further extends the capabilities of the Web1 project, enabling the site to interact 
+                        with external data sources and services. By leveraging APIs, the project can incorporate real-time data, such 
+                        as weather information or social media feeds, providing users with up-to-date and relevant content. This feature 
+                        highlights the project's ability to connect with the broader web ecosystem and showcases the student's proficiency 
+                        in integrating various technologies to build a robust and interactive web application.</p>   
+                
+                <div class="clear"></div>   <!-- chặn float, không cho footer bị kéo lên cạnh ảnh -->
+        </div>
+    </main>  
+   
+    <!-- ===== FOOTER ===== -->
+    <footer class="pattern">
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="blogs.html">Blogs</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+        <p>Copyright &copy; 2026 by 22880095 - Phan Xuân Mai</p>
+    </footer>
+
+    <!-- ===== SCRIPT SLIDER ===== -->
+    <script>
+        const slides = document.querySelectorAll('.slide');      // lấy tất cả slide
+        const dots   = document.querySelectorAll('.dots span');  // lấy tất cả dấu chấm
+        let current  = 0;                                        // slide đang hiện (bắt đầu từ 0)
+
+        // Hiện slide thứ n, ẩn các slide còn lại
+        function showSlide(n) {
+            slides[current].classList.remove('active');          // ẩn slide cũ
+            dots[current].classList.remove('active');
+            current = (n + slides.length) % slides.length;       // quay vòng: sau slide 3 là slide 1
+            slides[current].classList.add('active');             // hiện slide mới
+            dots[current].classList.add('active');
+        }
+
+        // Bấm mũi tên: step = -1 (lùi) hoặc 1 (tới)
+        function changeSlide(step) {
+            showSlide(current + step);
+            resetAuto();
+        }
+
+        // Bấm dấu chấm thì nhảy tới slide tương ứng
+        dots.forEach((dot, i) => dot.addEventListener('click', () => {
+            showSlide(i);
+            resetAuto();
+        }));
+
+        // Tự chuyển slide mỗi 4 giây
+        let timer = setInterval(() => showSlide(current + 1), 4000);
+        function resetAuto() {                                   // bấm tay thì đếm lại từ đầu
+            clearInterval(timer);
+            timer = setInterval(() => showSlide(current + 1), 4000);
+        }
+    </script>
+</body>
+</html>
