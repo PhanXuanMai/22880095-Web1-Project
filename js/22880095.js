@@ -11,7 +11,7 @@ const client = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 // ===== Hàm kiểm tra kết nối (chạy thử) =====
 async function testConnection() {
   const { data, error } = await client
-    .from("ten_bang")      // ⚠ Đổi thành tên bảng thật của bạn trên Supabase
+    .from("products")      // ⚠ Đổi thành tên bảng thật của bạn trên Supabase
     .select("*")           // Lấy tất cả cột
     .limit(5);             // Chỉ lấy 5 dòng để thử
 
